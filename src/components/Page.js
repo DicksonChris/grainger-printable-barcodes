@@ -2,7 +2,7 @@ import BarcodeLabel from "./BarcodeLabel"
 import { forwardRef } from "react"
 
 const Page = forwardRef(
-    ({ itemName, barcodeDims, pageCols, pageRows, pageDims: { pageWidth, pageHeight } }, ref) => {
+    ({ itemName, distributorName, sellQuantity, uom, barcodeDims, pageCols, pageRows, pageDims: { pageWidth, pageHeight } }, ref) => {
         const style = {
             width: "8.5in",
             height: "11in",
@@ -23,6 +23,9 @@ const Page = forwardRef(
                     <BarcodeLabel
                         style={cellStyle}
                         itemName={itemName}
+                        distributorName={distributorName}
+                        sellQuantity={sellQuantity}
+                        uom={uom}
                         key={`cell-${idx}`}
                         barcodeDims={barcodeDims}
                     />

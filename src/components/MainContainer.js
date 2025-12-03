@@ -11,6 +11,9 @@ import useLocalStorage from '../hooks/useLocalStorage'
 
 const BarcodesContainer = ({ setLoading }) => {
   const [itemName, setItemName] = useLocalStorage('item-name', '')
+  const [distributorName, setDistributorName] = useLocalStorage('distributor-name', '')
+  const [sellQuantity, setSellQuantity] = useLocalStorage('sell-quantity', '')
+  const [uom, setUom] = useLocalStorage('uom', 'EA')
   const [settings, setSettings] = useLocalStorage('settings-shown', false)
   const [height, setHeight] = useLocalStorage('height', 40)
   const [textSize, setTextSize] = useLocalStorage('font-size', 9)
@@ -82,6 +85,57 @@ const BarcodesContainer = ({ setLoading }) => {
                 }}
               >
                 <div className='input-group mb-3'>
+                  <span className='input-group-text'>Model #</span>
+                  <input
+                    type='text'
+                    onChange={(event) => setDistributorName(event.target.value)}
+                    value={distributorName}
+                    autoComplete='on'
+                    className='form-control'
+                    placeholder='Distributor Item #'
+                  />
+                </div>
+                <div className='input-group mb-3'>
+                  <span className='input-group-text'>UoM</span>
+                  <select
+                    className='form-select'
+                    value={uom.split('-')[0] || 'EA'}
+                    onChange={(event) => {
+                      const unit = event.target.value
+                      const quantity = uom.split('-')[1] || ''
+                      setUom(quantity ? `${unit}-${quantity}` : unit)
+                    }}
+                    style={{ maxWidth: '80px' }}
+                  >
+                    <option value="EA">EA</option>
+                    <option value="PK">PK</option>
+                  </select>
+                  <input
+                    type='text'
+                    onChange={(event) => {
+                      const quantity = event.target.value
+                      const unit = uom.split('-')[0] || 'EA'
+                      setUom(quantity ? `${unit}-${quantity}` : unit)
+                    }}
+                    value={uom.split('-')[1] || ''}
+                    autoComplete='on'
+                    className='form-control'
+                    placeholder='Quantity'
+                  />
+                </div>
+                <div className='input-group mb-3'>
+                  <span className='input-group-text'>Sell Quantity</span>
+                  <input
+                    type='text'
+                    onChange={(event) => setSellQuantity(event.target.value)}
+                    value={sellQuantity}
+                    autoComplete='on'
+                    className='form-control'
+                    placeholder='Sell quantity'
+                  />
+                </div>
+                <div className='input-group mb-3'>
+                  <span className='input-group-text'>Grainger Material #</span>
                   <input
                     type='text'
                     onChange={(event) => {
@@ -297,6 +351,9 @@ const BarcodesContainer = ({ setLoading }) => {
                       setPageHeight(1)
                       setPageCols(3)
                       setPageRows(10)
+                      setDistributorName('')
+                      setSellQuantity('')
+                      setUom('EA')
                     }}
                   >
                     Reset
@@ -359,6 +416,9 @@ const BarcodesContainer = ({ setLoading }) => {
               <Page
                 id='print-element'
                 itemName={itemName}
+                distributorName={distributorName}
+                sellQuantity={sellQuantity}
+                uom={uom}
                 barcodeDims={barcodeDims}
                 pageDims={pageDims}
                 pageRows={pageRows}
